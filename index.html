@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Liz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="intro-text">Feliz Cumpleaños Liz</div>
+
+    <canvas id="webgl"></canvas>
+
+    <button id="universe-btn" class="magic-btn">Para ti c:</button>
+
+    <div id="letter-container">
+        <div class="screen active" id="screen1">
+            <h2>Alguien te envió algo...</h2>
+            <img src="images.jpg" alt="Correo" class="main-img" onclick="nextScreen(2)">
+        </div>
+
+        <div class="screen" id="screen2">
+            <h2>Una sorpresa especial</h2>
+            <img src="1_2.png" alt="Carta" class="main-img" onclick="nextScreen(3)">
+        </div>
+
+        <div class="screen" id="screen3">
+            <h2>Ábrelo, cumpleañera</h2>
+            <img src="1_3.png" alt="Sobre" class="main-img" onclick="nextScreen(4)">
+        </div>
+
+        <div class="screen" id="screen4">
+            <h2>¿Qué será?</h2>
+            <img src="1_4.png" alt="Carta lista" class="main-img" onclick="nextScreen(5)">
+        </div>
+
+        <div class="screen" id="screen5">
+            <div class="card">
+                <h3>Querida Liz,</h3>
+                <p>Hoy es un día muy especial y no quería dejarlo pasar sin recordarte lo increíble que eres. Ver cómo iluminas todo a tu alrededor es como ver una estrella nacer en el medio del universo.</p>
+                <p>Deseo que este nuevo año de vida esté lleno de risas, de momentos bonitos y de esa paz que siempre transmites. Gracias por dejarme ser parte de tu mundo.</p>
+                <p>¡Que todos tus deseos se cumplan hoy y siempre!</p>
+                <p>Con mucho cariño,</p>
+                <p>Wil 💌</p>
+            </div>
+            
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script>
+        window.nextScreen = function(num) {
+            const current = document.querySelector(".screen.active");
+            if (current) current.classList.remove("active");
+            document.getElementById("screen" + num).classList.add("active");
+        }
+    </script>
+</body>
+</html>

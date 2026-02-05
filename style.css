@@ -1,0 +1,175 @@
+/* --- 1. CONFIGURACIÓN GENERAL --- */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #000;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden; 
+}
+
+/* --- 2. CAPA UNIVERSO --- */
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+}
+
+.show-canvas { opacity: 1 !important; }
+
+/* --- 3. TEXTO INTRO ("Feliz Cumpleaños Liz") --- */
+#intro-text {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 8vw, 4.5rem); /* Tamaño adaptable */
+    color: white;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff00de, 0 0 30px #ff00de, 0 0 40px #ff00de;
+    z-index: 100;
+    opacity: 0;
+    animation: textEnter 2s ease-out forwards;
+    transition: opacity 1s ease-out;
+    pointer-events: none;
+}
+
+.fade-out { opacity: 0 !important; }
+
+@keyframes textEnter {
+    from { opacity: 0; transform: translate(-50%, -40%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* --- 4. EL BOTÓN REGALO --- */
+#universe-btn {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50; 
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.8s ease;
+}
+
+.magic-btn {
+    padding: 10px 25px; 
+    font-size: 1rem; 
+    font-weight: 600;
+    color: #000; 
+    background: rgba(255, 255, 255, 0.95); 
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+    font-family: 'Poppins', sans-serif;
+}
+
+.show-btn {
+    opacity: 1 !important;
+    pointer-events: all !important;
+}
+
+/* --- 5. SISTEMA DE CARTAS (EL CUADRO BLANCO MINI) --- */
+#letter-container {
+    display: none; 
+    position: relative;
+    z-index: 200;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen {
+    display: none;
+    background: #ffffff; 
+    padding: 20px; 
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+    width: 320px; 
+    max-width: 85%;
+    animation: fadeIn 0.8s ease, float 5s ease-in-out infinite;
+}
+
+.active { display: flex; flex-direction: column; align-items: center; }
+
+h2 {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.main-img {
+    width: 140px;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+/* --- 6. LA HOJA DE CARTA --- */
+.card {
+    background: #fff; 
+    background-image: repeating-linear-gradient(
+        #fff,
+        #fff 24px,
+        #f2f2f2 25px
+    );
+    padding: 20px;
+    width: 100%; 
+    min-height: 320px;
+    border: 1px solid #eee; 
+    box-sizing: border-box;
+    color: #333;
+    text-align: left;
+}
+
+.card h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.card p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: #444;
+    margin: 8px 0;
+}
+
+.return-btn {
+    margin-top: 15px;
+    padding: 6px 15px;
+    font-size: 0.8rem;
+    border: none;
+    background-color: #ff4f81;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* --- ANIMACIONES --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
